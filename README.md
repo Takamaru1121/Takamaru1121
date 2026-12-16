@@ -23,12 +23,11 @@
   * **エッジ・クラウド拡張 ＆ セキュリティ隔離**：Kubernetes / サーバーレス GPU へのスケールや BYOK（APIキー持ち込み）配布に加え、ホスト OS 破壊を防ぐ最小権限サンドボックス隔離を設計。
 * **技術スタック**：`Python` / `FastAPI` / `Docker Compose` / `Redis` / `ROCm & CUDA` / `WebSocket / WebRTC` / `Kubernetes (設計)`
 
-## 📄 技術検証レポート・アウトプット（Zenn）
+## 📄 技術検証レポート・アウトプット
 
-技術検証の過程や設計のトレードオフは [Zenn (@takamaru1121)](https://zenn.dev/takamaru1121) にて発信しています。
-
-- **コンシューマー向けGPU環境におけるハイブリッド型および全二重型音声対話AI基盤の設計とキャパシティプランニング**（[Zenn記事一覧](https://zenn.dev/takamaru1121)）
+- **[コンシューマー向けGPU環境におけるハイブリッド型および全二重型音声対話AI基盤の設計とキャパシティプランニング（自主研究レポート PDF）](https://github.com/Takamaru1121/duplex-ego-partner/blob/main/docs/voice-ai-architecture-report.pdf)**
   - 単一GPU（VRAM 16GB）での実測チューニング結果と、役割分離型マルチGPU構成への拡張指針をまとめています。
+- **技術ブログ / 検証ログ**：[Zenn (@takamaru1121)](https://zenn.dev/takamaru1121) にて設計のトレードオフや開発記録を発信しています。
 
 ## 🛠 技術スタック・関心領域
 - **Cloud / IaC**: Google Cloud (Compute Engine, Firestore, IAM, Billing Alert) / Terraform
