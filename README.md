@@ -1,6 +1,5 @@
 # 👋 Hi, I'm Takamaru1121
 
-[![Zenn](https://img.shields.io/badge/Zenn-3EA8FF?style=flat-square&logo=zenn&logoColor=white)](https://zenn.dev/takamaru1121)
 
 
 **Cloud Infrastructure / SRE** を目指して個人開発・インフラ検証に取り組んでいます。
