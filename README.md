@@ -1,6 +1,6 @@
 # 👋 Hi, I'm Takamaru1121
 
-[![Zenn](https://shields.io)](https://zenn.dev)
+[![Zenn](https://shields.io&logo=zenn&logoColor=white)](https://zenn.devtakamaru1121)
 
 
 **Cloud Infrastructure / SRE** を目指して個人開発・インフラ検証に取り組んでいます。
@@ -26,9 +26,9 @@
 
 ## 📄 技術検証レポート・アウトプット（Zenn）
 
-技術検証の過程や設計のトレードオフは [Zenn (@takamaru1121)](https://zenn.dev) にて発信しています。
+技術検証の過程や設計のトレードオフは [Zenn (@takamaru1121)](https://zenn.devtakamaru1121) にて発信しています。
 
-- **コンシューマー向けGPU環境におけるハイブリッド型および全二重型音声対話AI基盤の設計とキャパシティプランニング**（[Zenn記事一覧](https://zenn.dev)）
+- **コンシューマー向けGPU環境におけるハイブリッド型および全二重型音声対話AI基盤の設計とキャパシティプランニング**（[Zenn記事一覧](https://zenn.devtakamaru1121)）
   - 単一GPU（VRAM 16GB）での実測チューニング結果と、役割分離型マルチGPU構成への拡張指針をまとめています。
 
 ## 🛠 技術スタック・関心領域
