@@ -1,5 +1,8 @@
 # 👋 Hi, I'm Takamaru1121
 
+[![Zenn](https://shields.io)](https://zenn.dev)
+
+
 **Cloud Infrastructure / SRE** を目指して個人開発・インフラ検証に取り組んでいます。
 「止まらない仕組み」「限られた計算資源でのキャパシティ最適化」「IaCによる再現性」をテーマに、個人開発と実測検証を行っています。
 
@@ -21,8 +24,11 @@
   * **エッジ・クラウド拡張 ＆ セキュリティ隔離**：Kubernetes / サーバーレス GPU へのスケールや BYOK（APIキー持ち込み）配布に加え、ホスト OS 破壊を防ぐ最小権限サンドボックス隔離を設計。
 * **技術スタック**：`Python` / `FastAPI` / `Docker Compose` / `Redis` / `ROCm & CUDA` / `WebSocket / WebRTC` / `Kubernetes (設計)`
 
-## 📄 技術検証レポート（自主研究まとめ）
-- **[コンシューマー向けGPU環境におけるハイブリッド型および全二重型音声対話AI基盤の設計とキャパシティプランニング](https://github.com/Takamaru1121/duplex-ego-partner/blob/main/docs/voice-ai-architecture-report.pdf)**
+## 📄 技術検証レポート・アウトプット（Zenn）
+
+技術検証の過程や設計のトレードオフは [Zenn (@takamaru1121)](https://zenn.dev) にて発信しています。
+
+- **コンシューマー向けGPU環境におけるハイブリッド型および全二重型音声対話AI基盤の設計とキャパシティプランニング**（[Zenn記事一覧](https://zenn.dev)）
   - 単一GPU（VRAM 16GB）での実測チューニング結果と、役割分離型マルチGPU構成への拡張指針をまとめています。
 
 ## 🛠 技術スタック・関心領域
