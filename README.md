@@ -15,7 +15,7 @@
 
 ## 🚧 次期アーキテクチャ設計（汎用エージェント・ハーネス基盤）
 
-### **[asymmetric-ai-streaming-agent](https://github.com)**（MVP v0.2 実装完了・実機検証済み）
+### **[asymmetric-ai-streaming-agent](https://github.com/Takamaru1121/asymmetric-ai-streaming-agent)**（MVP v0.2 実装完了・実機検証済み）
 
 * **設計の背景（共通基盤への抽象化）**：
   これまでの開発（音声対話・クラウド連携Bot・全二重通信）で培った非同期制御やモデル切替の仕組みを統合し、用途やLLMの種類を問わず使い回せる**「自分専用の汎用エージェント・ハーネス（実行土台）」**として再設計しています。
