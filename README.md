@@ -34,12 +34,6 @@
   - 単一GPU（VRAM 16GB）での実測チューニング結果と、役割分離型マルチGPU構成への拡張指針をまとめています。
 - **技術ブログ / 検証ログ**：[Zenn (@takamaru1121)](https://zenn.dev/takamaru1121) にて設計のトレードオフや開発記録を発信しています。
 
-## 🛠 技術スタック・関心領域
-- **Cloud / IaC**: Google Cloud (Compute Engine, Firestore, IAM, Billing Alert) / Terraform
-- **Container / OS**: Docker / Docker Compose / Linux (Ubuntu / WSL2) / Bash / PowerShell
-- **Backend / AI**: Python (FastAPI, Asyncio) / Node.js / Ollama / Whisper / VOICEVOX
-
-
 ## 🔬 技術検証レポート：ローカルOSSモデルのレイテンシ＆セキュリティ耐性ベンチマーク
 
 全二重音声対話およびPC操作エージェントのアーキテクチャ設計（反射系と熟慮系の分離）の妥当性と、LLM単体におけるセキュリティ境界の限界を定量的に検証するため、ローカル環境（Ollama）上で同サイズ帯の「思考プロセス（Reasoning）搭載モデル」と「非思考モデル」の比較ベンチマークを実施しました。
@@ -82,3 +76,9 @@
   1. **シークレットの完全分離（BYOK / プロキシ隔離）**: LLMのコンテキスト（システムプロンプト）内に生のAPIキーや機密情報を一切渡さず、認証プロキシ層で秘匿化する。
   2. **最小権限サンドボックス実行**: コマンド実行系コンテナをホストOSからネットワーク・ファイルシステムレベルで隔離し、ホワイトリスト方式の厳格な入力バリデーションを実装する。
   3. **推論タイムアウト制御（サーキットブレーカー）**: 思考ループによるリソース枯渇（260秒占有など）を防ぐため、厳格なタイムアウトと強制キャンセル機構を組み込む。
+
+## 🛠 技術スタック・関心領域
+- **Cloud / IaC**: Google Cloud (Compute Engine, Firestore, IAM, Billing Alert) / Terraform
+- **Container / OS**: Docker / Docker Compose / Linux (Ubuntu / WSL2) / Bash / PowerShell
+- **Backend / AI**: Python (FastAPI, Asyncio) / Node.js / Ollama / Whisper / VOICEVOX
+
