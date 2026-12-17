@@ -13,15 +13,20 @@
 | **[discord-voice-partner-cloud](https://github.com/Takamaru1121/discord-voice-partner-cloud)** | **24時間本番稼働・コストゼロ運用Bot**<br>GCP無料枠 (`e2-micro`) ＋ 予算アラートで複数人通話を常時稼働 | Node.js 22 (DAVE) / Gemini API / Docker / Terraform / GCP |
 | **[duplex-ego-partner](https://github.com/Takamaru1121/duplex-ego-partner)** | **完全ローカル全二重・自我自律型対話基盤**<br>WebSocket双方向通信・0.08秒即時割り込み・単一GPU限界検証 | Python / FastAPI / WebSocket / Ollama (14B) / ffmpeg / Docker |
 
-## 🚧 現在進行中の設計・実装（Next Architecture）
+## 🚧 次期アーキテクチャ設計（汎用エージェント・ハーネス基盤）
 
-### **asymmetric-ai-streaming-agent**（要件定義・設計完了 / Phase 1 プロトタイプ実装中）
-* **コンセプト**：重い 3D ゲームプレイや AI 開発環境と並行し、100ms 以内の即時割り込み対話・リアルタイム画面認識・自動操作を同時実行する**非対称デュアル・マルチエージェント基盤**
-* **アーキテクチャの核**：
-  * **反射系（小脳）と対話系（前頭前野）のコンテナ分離**：軽量 VLM/OCR による超低遅延操作コンテナと、32B クラス LLM による戦略・雑談コンテナを Redis Pub/Sub で疎結合化し、マルチタスク処理を実現。
-  * **異種マルチ GPU ＆ 2ノード分散設計**：ゲーム描画ノード（Windows）と推論ノード（Ubuntu / CUDA + ROCm）を物理分離し、QoS 優先度制御と負荷限界時の自動一時停止（フェイルセーフ）で OOM を防止。
-  * **エッジ・クラウド拡張 ＆ セキュリティ隔離**：Kubernetes / サーバーレス GPU へのスケールや BYOK（APIキー持ち込み）配布に加え、ホスト OS 破壊を防ぐ最小権限サンドボックス隔離を設計。
-* **技術スタック**：`Python` / `FastAPI` / `Docker Compose` / `Redis` / `ROCm & CUDA` / `WebSocket / WebRTC` / `Kubernetes (設計)`
+### **asymmetric-ai-streaming-agent**（要件定義・設計完了 / プロトタイプ検証中）
+
+* **設計の背景（共通基盤への抽象化）**：
+  これまでの開発（音声対話・クラウド連携Bot・全二重通信）で培った非同期制御やモデル切替の仕組みを統合し、用途やLLMの種類を問わず使い回せる**「自分専用の汎用エージェント・ハーネス（実行土台）」**として再設計しています。
+* **アーキテクチャの3つの柱**：
+  1. **脳（LLM）と手足（入出力・操作）のプラグイン分離**：
+     メッセージ形式をJSONスキーマで統一し、コア基盤を書き換えることなく「ローカル軽量モデル（即時応答用）」や「商用API（Claude / Gemini / Grok等の高度推論用）」、各種操作ツールをモジュール単位で着脱できる拡張性を確保しています。
+  2. **低遅延と高負荷耐性を両立する2ノード・非同期設計**：
+     一般的な汎用フレームワークでは難しい「100ms以下の割り込み応答」と「重い処理との並行稼働」を実現するため、超低遅延の反射系と大型モデルの熟慮系をコンテナ分離し、優先度制御（QoS）と自動フェイルセーフでメモリ枯渇（OOM）を防ぎます。
+  3. **ハーネス層でのセキュリティ境界の一元化**：
+     モデル単体の防御限界を踏まえ、APIキーをLLMに渡さないプロキシ隔離、コマンド実行コンテナの最小権限サンドボックス化、危険操作時の承認フローを土台側で一括制御します。
+* **技術スタック**： Python / FastAPI / Docker Compose / Redis / ROCm & CUDA / WebSocket / WebRTC / Kubernetes (設計)
 
 ## 📄 技術検証レポート・アウトプット
 
