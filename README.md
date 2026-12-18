@@ -13,7 +13,7 @@
 | **[discord-voice-partner-cloud](https://github.com/Takamaru1121/discord-voice-partner-cloud)** | **24時間本番稼働・コストゼロ運用Bot**<br>GCP無料枠 (`e2-micro`) ＋ 予算アラートで複数人通話を常時稼働 | Node.js 22 (DAVE) / Gemini API / Docker / Terraform / GCP |
 | **[duplex-ego-partner](https://github.com/Takamaru1121/duplex-ego-partner)** | **完全ローカル全二重・自我自律型対話基盤**<br>WebSocket双方向通信・0.08秒即時割り込み・単一GPU限界検証 | Python / FastAPI / WebSocket / Ollama (14B) / ffmpeg / Docker |
 
-## 🛡 汎用エージェント・ハーネス基盤（実戦稼働版 v0.5）
+## 🛡 汎用エージェント・ハーネス基盤（実戦稼働版 v1.0）
 
 ### **[asymmetric-agent-harness](https://github.com/Takamaru1121/asymmetric-agent-harness)**（v0.5 実装完了・実機検証＆CLI実戦運用中）
 
