@@ -27,7 +27,7 @@
   3. **サーキットブレーカー・ステート管理・動的ツールディスカバリ**：
      ルート別の厳格なタイムアウト制御（上流遅延時は下流抽出JSONのみで縮退応答）、`session_id` による対話履歴保持、および MCP 互換の動的ツールカタログ公開（`GET /v1/agent/tools`）により、ハーネス本体を書き換えずにツールを着脱可能です。
   4. **実戦ドッグフーディング（自動セキュリティ監査 ＆ 修正パッチ生成 `-t fix`）**：
-     開発したハーネス基盤のCLI（`agent -t review` / `-t fix`）を自身の既存リポジトリ（`hybrid-voice-partner`）へ実戦投入し、コンテナの非rootユーザー化（`UID 10001`）・マルチステージビルド化・不要パッケージ排除の自動監査から修正コード適用、再監査パスまでのサイクルを実証しました。
+     開発したハーネス基盤のCLI（`agent -t review` / `-t fix`）を自身の既存リポジトリ（全主要3リポジトリ：`hybrid-voice-partner` / `duplex-ego-partner` / `discord-voice-partner-cloud`）へ実戦投入し、コンテナの非rootユーザー化（`UID 10001`）・マルチステージビルド化・不要パッケージ排除の自動監査から修正コード適用、再監査パスまでのサイクルを実証しました。
 * **技術スタック**： Python 3.11 / FastAPI / httpx / Docker Compose（3ネットワーク閉域分離）/ Ollama (`qwen2.5-coder:7b`) / Gemini & Claude API / CLI Wrapper
 
 ## 📄 技術検証レポート・アウトプット
