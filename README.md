@@ -28,7 +28,7 @@
      ルート別の厳格なタイムアウト制御（上流遅延時は下流抽出JSONのみで縮退応答）、`session_id` による対話履歴保持、および MCP 互換の動的ツールカタログ公開（`GET /v1/agent/tools`）により、ハーネス本体を書き換えずにツールを着脱可能です。
   4. **実戦ドッグフーディング（自動セキュリティ監査 ＆ 修正パッチ生成 `-t fix`）**：
      開発したハーネス基盤のCLI（`agent -t review` / `-t fix`）を自身の既存リポジトリ（全主要3リポジトリ：`hybrid-voice-partner` / `duplex-ego-partner` / `discord-voice-partner-cloud`）へ実戦投入し、コンテナの非rootユーザー化（`UID 10001`）・マルチステージビルド化・不要パッケージ排除の自動監査から修正コード適用、再監査パスまでのサイクルを実証しました。
-    5. **再現性・可搬性の自動検証（9/9 PASS）**： `docker compose down -v` によるボリューム・ネットワーク完全削除状態からのゼロ再ビルド、3ネットワーク（`frontend_net` / `internal_net` / `external_net`）分離起動、および統合テストスイート（`pytest` 9件）の全件通過を実証し、別環境でも即座に再現可能なポータビリティを担保しています。
+    5. **再現性・可搬性の自動検証（9/9 PASS）**： `docker compose down -v` によるボリューム・ネットワーク完全削除状態からのゼロ再ビルド、3ネットワーク（`frontend_net` / `internal_net` / `external_net`）分離起動、および統合テストスイート（`pytest` 9件）の全件通過を実証し、別環境でも即座に再現可能なポータビリティを担保しています（第三者でも `./scripts/self_check.sh` 一発で4段階の自己診断・再現性検査を再現・完了可能）。
 * **技術スタック**： Python 3.11 / FastAPI / httpx / Docker Compose（3ネットワーク閉域分離）/ Ollama (`qwen2.5-coder:7b`) / Gemini & Claude API / CLI Wrapper
 
 ## 📄 技術検証レポート・アウトプット
