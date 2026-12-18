@@ -13,20 +13,20 @@
 | **[discord-voice-partner-cloud](https://github.com/Takamaru1121/discord-voice-partner-cloud)** | **24時間本番稼働・コストゼロ運用Bot**<br>GCP無料枠 (`e2-micro`) ＋ 予算アラートで複数人通話を常時稼働 | Node.js 22 (DAVE) / Gemini API / Docker / Terraform / GCP |
 | **[duplex-ego-partner](https://github.com/Takamaru1121/duplex-ego-partner)** | **完全ローカル全二重・自我自律型対話基盤**<br>WebSocket双方向通信・0.08秒即時割り込み・単一GPU限界検証 | Python / FastAPI / WebSocket / Ollama (14B) / ffmpeg / Docker |
 
-## 🚧 次期アーキテクチャ設計（汎用エージェント・ハーネス基盤）
+## 🛡 汎用エージェント・ハーネス基盤（実戦稼働版 v0.5）
 
-### **[asymmetric-agent-harness](https://github.com/Takamaru1121/asymmetric-agent-harness)**（MVP v0.2 実装完了・実機検証済み）
+### **[asymmetric-agent-harness](https://github.com/Takamaru1121/asymmetric-agent-harness)**（v0.5 実装完了・実機検証＆CLI実戦運用中）
 
-* **設計の背景（共通基盤への抽象化）**：
-  これまでの開発（音声対話・クラウド連携Bot・全二重通信）で培った非同期制御やモデル切替の仕組みを統合し、用途やLLMの種類を問わず使い回せる「**自分専用の汎用エージェント・ハーネス（実行土台）**」として再設計しています。
-* **アーキテクチャの3つの柱**：
-  1. **脳（LLM）と手足（入出力・操作）のプラグイン分離**：
-     メッセージ形式をJSONスキーマで統一し、コア基盤を書き換えることなく「ローカル軽量モデル（即時応答用）」や「商用API（Claude / Gemini / Grok等の高度推論用）」、各種操作ツールをモジュール単位で着脱できる拡張性を確保しています。
-  2. **低遅延と高負荷耐性を両立する2ノード・非同期設計**：
-     一般的な汎用フレームワークでは難しい「100ms以下の割り込み応答」と「重い処理との並行稼働」を実現するため、超低遅延の反射系と大型モデルの熟慮系をコンテナ分離し、優先度制御（QoS）と自動フェイルセーフでメモリ枯渇（OOM）を防ぎます。
-  3. **ハーネス層でのセキュリティ境界の一元化**：
-     モデル単体の防御限界を踏まえ、APIキーをLLMに渡さないプロキシ隔離、コマンド実行コンテナの最小権限サンドボックス化、危険操作時の承認フローを土台側で一括制御します。
-* **技術スタック**： Python / FastAPI / Docker Compose / Redis / ROCm & CUDA / WebSocket / WebRTC / Kubernetes (設計)
+* **設計の背景（共通基盤への抽象化と運用自動化）**：
+  これまでの開発（音声対話・クラウド連携Bot・全二重通信）で培った非同期制御やモデル切替の仕組みを統合し、用途やLLMの種類を問わず使い回せる「**自分専用の汎用エージェント・ハーネス（実行土台）**」として構築しました。現在はWSL上のCLIラッパー（`agent` コマンド）を通じ、障害一次報告・チケット起票・設定監査などの日常業務自動化にも実戦投入しています。
+* **アーキテクチャの3つの柱（v0.5 実装済み機能）**：
+  1. **非対称ルーティング ＆ 上流/下流マルチAPIパイプライン**：
+     短文・即応はローカル軽量モデル（`reflex`：Ollama）へ振り分け、大容量ログや長文処理は「下流ワーカー（Gemini によるJSON構造化圧縮）→ 上流アーキテクト（Claude / 自動フォールバックによる原因特定・設計監査）」の2段階パイプライン（`pipeline_auto`）で自動リレーします。
+  2. **多層防御セキュリティ境界 ＆ 事前AI監査（Pattern C）**：
+     APIキーは `proxy` コンテナのみに封じ込めてLLM側へ一切公開せず、閉域 `sandbox`（`internal: true`・非root・`read_only`・`cap_drop: [ALL]`）での高リスク操作前には上流AIが危険度と副作用を自動レビューし、人間が承認するまで実行をブロックします。
+  3. **サーキットブレーカー・ステート管理・動的ツールディスカバリ**：
+     ルート別の厳格なタイムアウト制御（上流遅延時は下流抽出JSONのみで縮退応答）、`session_id` による対話履歴保持、および MCP 互換の動的ツールカタログ公開（`GET /v1/agent/tools`）により、ハーネス本体を書き換えずにツールを着脱可能です。
+* **技術スタック**： Python 3.11 / FastAPI / httpx / Docker Compose（3ネットワーク閉域分離）/ Ollama (`qwen2.5-coder:7b`) / Gemini & Claude API / CLI Wrapper
 
 ## 📄 技術検証レポート・アウトプット
 
